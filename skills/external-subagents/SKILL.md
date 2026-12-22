@@ -60,7 +60,7 @@ The wrapper always pins the model. An unset Codex model inherits `~/.codex/confi
 
 - `--model` beats the engine's model env var, and `--effort` beats its effort env var. A pinned cursor slug ignores both effort settings.
 - The user sets these env vars under `env` in `~/.claude/settings.json`, next to `CLAUDE_CODE_SUBAGENT_MODEL`.
-- `gpt-6-astra` is codex-only and opt-in. It runs only when `--model` or `CODEX_SUBAGENT_MODEL` names it.
+- `gpt-6.3-astra` is codex-only and opt-in. It runs only when `--model` or `CODEX_SUBAGENT_MODEL` names it.
 - On cursor, effort selects the Grok slug's effort suffix.
 - The caller never knows which engine runs. A GPT slug in `--model` on a cursor machine fails the Grok guard and exits 2.
 

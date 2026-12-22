@@ -34,4 +34,5 @@ Take the current work from done-coding to an opened PR with every quality gate a
 
 - For large or structural changes, run `/extreme-code-quality-review` before shipping — /ship deliberately skips the deep structural audit to stay fast.
 - Gates run in this order because each is cheaper to fix before the next: convention drift first, then correctness, then the full test suite.
+- The gates take a while. After step 1, say in one sentence what you're shipping and which gates run next. When a gate ends, give its result in one sentence alongside the next tool call, and keep going.
 - The checkpoint is the only question. Everything before it is read-only or reversible; everything after it follows from a yes.

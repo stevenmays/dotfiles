@@ -4,7 +4,7 @@ Read this before you build the first lesson page of a session. Build 1 page per 
 
 ## Before you build
 
-The plan step in `SKILL.md` gives you the goal, the source, and the knowledge points. If you can fetch the source, check each claim against it, and link the section that backs each rule.
+The plan step in `SKILL.md` gives you the goal, the source, and the knowledge points. If you can fetch the source, check each claim against it, and link the section that backs each rule. Search with narrow terms and read only the section a knowledge point needs. Widen only if the first look misses.
 
 ## Structure
 
@@ -41,6 +41,8 @@ These widgets fit 3 common kinds of topic:
 Reuse the sample's layout CSS: the reading column of at most 760px, the eyebrow, the panel, the note, the legend, and the controls. Shared CSS makes every lesson read as part of one course.
 
 Give each core concept 1 color token, and keep that color across prose, diagrams, and code. Color carries meaning, never decoration. Define a light and a dark value for every token, as the sample does.
+
+Make the diagrams and widgets look better than a plain first version. After the page works, do one pass on them for spacing, alignment, labels, and a clear focal point. Polish what teaches, and add no ornament.
 
 ## Content
 

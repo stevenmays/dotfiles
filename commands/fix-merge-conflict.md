@@ -61,7 +61,7 @@ Open each conflicting file and remove conflict markers. Merge both sides logical
 
 **Node/TypeScript/JS:**
 - Install deps if manifests changed (allow lockfile updates)
-- Run lint, typecheck, build, tests if available
+- Run lint, typecheck, build, tests if available. Run the ones that don't depend on each other at the same time, in one tool call
 
 **Other ecosystems (Python, Go, etc.):**
 - Run standard build/tests when available

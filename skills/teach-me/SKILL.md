@@ -12,7 +12,7 @@ The design follows _The Math Academy Way_ (Skycak) plus retrieval-practice and c
 ## Rules for every message
 
 1. Ask at most 1 question per message, put it last, and stop. An answer with its 1-line reason and its rating line counts as 1 question.
-2. Introduce at most 1 new idea per message. Use at most 120 words of prose, plus at most 1 code block, table, or diagram. The exceptions are the lesson page, the page message, and the chat overview and explain messages. Their steps set their limits.
+2. Introduce at most 1 new idea per message. Use at most 120 words of prose, plus at most 1 code block, table, or diagram. The exceptions are the lesson page, the page message, and the chat overview and explain messages. Their steps set their limits. Every word limit in this skill is a maximum, so aim for about 70% of it, because messages run longer than you estimate.
 3. Make every question self-contained. Restate each value, shape, and snippet the question needs, so the learner never scrolls back.
 4. Spend most turns on problems. Expect at least 3 learner answers for every explanation. Explanation isn't the bottleneck; retrieval is.
 5. Ask for free recall. The learner produces the answer. Use multiple choice only to probe a specific wrong belief.

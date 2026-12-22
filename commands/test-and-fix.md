@@ -10,7 +10,7 @@ Run the repo's tests and fix regressions until the suite is green, except for fa
 ## Steps
 
 1. **Detect the test command from the repo itself** — package.json scripts, Makefile targets, CI config, or the ecosystem's standard runner. Never invent one; if nothing is found, say so and stop.
-2. **Run**, scoped to `$ARGUMENTS` when given.
+2. **Run**, scoped to `$ARGUMENTS` when given. If the suite takes longer than about a minute, split it into parts and run them at the same time in one tool call. Split only parts that share no database, port, or temp files, and still run every test. The parts together count as one full run. Use the same split wherever a later step reruns this step's command, so the runs stay comparable.
 3. **Classify each failure the first time it appears, before any fix.** Classification edits nothing and doesn't count against step 4's iteration budget.
    - Find the files the branch touched. Base = the base branch the caller names, else the open PR's `baseRefName` from `gh pr view --json baseRefName`, else `main` (fall back to `master`). In git commands, use `origin/<base>` whenever that ref exists, and the local `<base>` only when it doesn't. A stale local branch would count upstream changes as touched. Run `git merge-base <base> HEAD` and call the commit it prints `<merge-base>`. The touched files are the output of `git diff --name-only <merge-base>` plus the untracked files in `git status --porcelain --untracked-files=all`. If no base resolves or the merge-base command prints nothing, skip the base check, treat every failure as a regression, and say so in the report.
    - A failure is a regression when its test file or its failure output names a touched file. Never classify it flaky or pre-existing.
