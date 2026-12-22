@@ -115,7 +115,7 @@ The test: delete the ornament. If no fact left with it, delete the sentence.
 
 **Requirement words carry contract weight.** "Must" is a requirement; "must not" is a prohibition; "can" is ability or permission; "might" is possibility. "Should" is the ambiguous one — the reader cannot tell requirement from suggestion. Replace it with "must", or with "we recommend" in a team document and "I recommend" in a reply. "May" belongs only in policy or legal text. Never "shall". Use the present tense for implemented behavior, and keep conditional wording for proposed behavior: "the proposed limit would reject the request". "The value should be true" hides the actor: write "Set the value to `true`" or "The server sets the value to `true`".
 
-**Quantify, and own your numbers.** "Several times" → "3 times". "Recently" → "since v2.31". "Much faster" → "p95 fell from 480 ms to 120 ms". "10x" → "10 times". If you lack the number, say what you know: "faster in our tests; not yet measured". A performance or security claim is a promise: "helps prevent replay attacks" survives an incident, "prevents replay attacks" does not. Superlatives — best, fastest, always, never — only when literally true.
+**Quantify, and own your numbers.** "Several times" → "3 times". "Recently" → "since v2.31". "Much faster" → "p95 fell from 480 ms to 120 ms". "10x" → "10 times". Work out a derived number, such as a sum, a percentage, or a rate, step by step or with a tool before you write it. If you lack the number, say what you know: "faster in our tests; not yet measured". A performance or security claim is a promise: "helps prevent replay attacks" survives an incident, "prevents replay attacks" does not. Superlatives — best, fastest, always, never — only when literally true.
 
 **Don't anchor docs to today.** "Currently", "new", "soon", "latest", "does not yet" date a document the day it ships. Name the version or date instead — "since v3.2", not "currently". Time words are fine where time is the subject: release notes, incident updates, status reports.
 
@@ -165,7 +165,7 @@ The test: delete the ornament. If no fact left with it, delete the sentence.
 
 **Headings.** Sentence case, no trailing period. A task heading is a bare imperative: "Configure the worker" — never "Configuring the worker" or "Worker configuration". A concept heading is a noun phrase. Don't skip levels, don't leave a heading with nothing under it, and prefix optional sections with "Optional:".
 
-**Lists.** Introduce every list with a complete sentence ending in a colon. In a reply, the answer sentence introduces any list; add no separate lead-in. Numbered means order matters; bulleted means it doesn't; term-plus-colon pairs for definitions ("`--dry-run`: prints the plan"). Sentences in items get periods, fragments get nothing — consistently. Say whether the list is complete ("the following 3 flags") or samples ("flags such as").
+**Lists.** Introduce every list with a complete sentence ending in a colon. In a reply, the answer sentence introduces any list; add no separate lead-in. Numbered means order matters; bulleted means it doesn't; term-plus-colon pairs for definitions ("`--dry-run`: prints the plan"). Sentences in items get periods, fragments get nothing — consistently. Say whether the list is complete ("the following 3 flags") or samples ("flags such as"). Indent a quote or code block under the bullet it belongs to, so the list stays one list.
 
 **Name things; don't code them.** Never coin letter-number codes such as `C1`, `L1`, or `Z1` for the steps, risks, options, or claims in a plan or document. The reader must decode every code. To point back at an item, repeat its name. A real identifier the reader already uses, such as a ticket key, stays.
 
@@ -215,7 +215,7 @@ Three levels, by what's at stake: **Note** for useful asides the reader may skip
 
 ## Format guides
 
-Every artifact has a word or line budget — a hard cap, not a target. A number is enforceable where "be concise" is not. Count before you deliver; over budget means cut more, not apologize. One rare exception: when facts the reader must act on truly cannot fit, keep the facts and flag the overrun to the reader with its reason. A silent overrun is never an option. Budgets cut narrative, never caveats or risks — those change what the reader does, so they always fit.
+Every artifact has a word or line budget — a hard cap, not a target. A number is enforceable where "be concise" is not. Aim for about 70% of a word budget, because a draft runs longer than you estimate. Count before you deliver; over budget means cut more, not apologize. One rare exception: when facts the reader must act on truly cannot fit, keep the facts and flag the overrun to the reader with its reason. A silent overrun is never an option. Budgets cut narrative, never caveats or risks — those change what the reader does, so they always fit.
 
 | Artifact | Budget |
 |---|---|
@@ -224,11 +224,13 @@ Every artifact has a word or line budget — a hard cap, not a target. A number 
 | PR description | ≤ 10 lines beyond the template |
 | Ticket or bug report body | ≤ 200 words |
 | Code comment | 1 line by default; longer only to record a decision |
-| PR review comment | 1 question or phrase; a second sentence only for the consequence |
+| PR review comment | 1 question or sentence; a second sentence only for the consequence |
 | Slack message | ≤ 4 sentences; detail goes to the thread |
 | Status update | ≤ 4 sentences |
 | Answer to the user | 1-3 sentences or ≤ 5 bullets before any detail |
 | Runbook intro | ≤ 3 sentences before the prerequisites |
+
+A document that serves as the full record has no budget for its body. Examples are a security audit, a contract review, and a research report whose reader won't open the sources. Keep its summary short, and let the body run as long as the findings need. Don't set yourself a word, page, or item target, and never drop a finding to save space.
 
 Each guide's section list is closed: write the listed sections and no others. A new section earns its place only if the reader acts differently without it.
 
@@ -294,7 +296,7 @@ The default is no comment. Code already says what it does; a comment earns its p
 
 ### PR review comments
 
-The author reads this in a queue of 20, on someone else's schedule. Two rules hold at once: keep the comment to a phrase or a sentence, and ask for the change instead of ordering it. You are proposing an edit to someone else's work, and the author knows things about the code that you don't.
+The author reads this in a queue of 20, on someone else's schedule. Two rules hold at once: keep the comment to one full sentence, and ask for the change instead of ordering it. You are proposing an edit to someone else's work, and the author knows things about the code that you don't.
 
 **Put the fix in a question the author can answer.** "Can we await `flushBuffer()` here?" beats "Await `flushBuffer()`". This is the one place in this skill where a question beats a bare command. Drop the question and state the defect flat when it is mechanical and has one answer: "typo: `recieve`", "dead code — delete".
 

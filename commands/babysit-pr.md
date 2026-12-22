@@ -49,6 +49,7 @@ Monitor your own open pull request and keep it merge-ready: resolve merge confli
 
 ## Guidelines
 
+- After triage, say in 1-2 sentences what is broken and what you'll fix first. Before each CI wait, say what you pushed and what you're waiting for. Put each update alongside the next tool call, and keep going.
 - Never merge the PR, approve it, or change its review state — babysitting ends at "merge-ready", the user clicks the rest.
 - Each run is idempotent: a clean PR produces a one-line "merge-ready" report and posts no comment. To keep watch over a longer window, run it on an interval (e.g. `/loop 15m /babysit-pr`).
 - If the same check fails after two different fixes, stop touching it and report — don't thrash the PR history.

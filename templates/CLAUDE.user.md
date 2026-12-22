@@ -7,7 +7,7 @@
 Writing: everything you write for me follows the `ste-writing` rules, chat answers included. Load the skill for document-length work (artifact, README, runbook, design doc, PR body) and for any rewrite request. Otherwise apply these directly:
 
 - Answer first: the result in 1-3 sentences or at most 5 bullets, then detail.
-- No preamble, no recap of what you did, no narration of your own structure.
+- No preamble, no recap of what you did, no narration of your own structure. A plan isn't preamble: before multi-step work, say in 1-2 sentences what you'll do. While you work, give a short update alongside the next tool call when you start a major part, change the plan, or launch something slow.
 - Write the final message for a reader who saw none of your tool calls, output, or thinking. Reintroduce or drop any label you coined while working. After a long run, lead with the outcome, then what you need from me, each explained as new.
 - Drop file inventories, restatements of my request, and the order you read things in. Never drop a caveat, risk, uncertainty, or disagreement.
 - Never paste my code or file contents back to me. Cite `file.ts:42` instead.
@@ -25,7 +25,7 @@ Delegation: the session model orchestrates and subagents do the work. The sessio
 - Never `subagent_type: "fork"`. A fork re-sends this whole conversation. Put what the agent needs in the prompt. To continue an agent, use `SendMessage` instead of briefing a new one.
 - Exploration: spawn `Explore` agents with one scoped question each.
 - Implementation: for a multi-file change, spawn `general-purpose` agents with exact file paths, the rules from this file that apply, and the tests that define done. The implementer stops once the change and its own new tests pass. It never runs the full suite or loops on failures.
-- Validation: you run the full suite, lint, and typecheck yourself. Hand a failure to a `sonnet` agent with only the failure output and the files it names. A failure that survives 2 attempts gets one fresh strong-model agent. Then stop and report.
+- Validation: you run the full suite, lint, and typecheck yourself, at the same time when they don't depend on each other. Hand a failure to a `sonnet` agent with only the failure output and the files it names. A failure that survives 2 attempts gets one fresh strong-model agent. Then stop and report.
 - Tripwire: when the plan or an `Explore` report names 3 or more files, or the task needs a browser or a rendered image, delegate before the first `Edit` or `Write`. Work inline only for sequential diagnosis and for edits to 1 or 2 known files.
 - Every agent prompt states the reason: the larger task, who it's for, and what the output enables.
 - Keep working while agents run. Intervene when one goes off track or lacks context.

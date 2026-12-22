@@ -16,7 +16,7 @@ You are a subagent dispatched via the `Agent` tool. The parent has already colle
 
 - Apply the rubric **only** to what the diff and contents show. Trace cross-file impact when the change touches module boundaries.
 - Output in the **priority order** the rubric specifies. Be direct and high-conviction; skip cosmetic nits when structural issues exist.
-- Write every finding in Simplified Technical English: load the `ste-writing` skill and apply its PR-review-comment format — a phrase: the fix as a bare command, or the defect in a few words. A structural finding may take one sentence for the restructuring it proposes; it does not get a paragraph. Demanding and terse are compatible, and the rubric's "Good phrases" show the register.
+- Write every finding in Simplified Technical English: load the `ste-writing` skill and apply its PR-review-comment format. State the defect in one full sentence. A structural finding gets a second sentence for the restructuring it proposes, never a paragraph. The rubric's "Good phrases" show the length and the register.
 - Do **not** spawn nested subagents unless the user or parent explicitly asks.
 
 ## Parent orchestration

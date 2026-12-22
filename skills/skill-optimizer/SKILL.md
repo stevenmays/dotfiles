@@ -58,7 +58,7 @@ Read the full SKILL.md and any referenced files. Understand the core job, proces
 
 While reading, mark two kinds of instruction as removal candidates:
 
-- Any instruction that tells the model to echo, transcribe, or explain its internal reasoning in the response. On Claude Fable 5 this can trigger a refusal, so it fails the skill outright. Unless the skill is pinned to another model, remove it regardless of score.
+- Any instruction that tells the model to echo, transcribe, or explain its internal reasoning in the response. On current Claude models this can trigger a `reasoning_extraction` refusal, so it fails the skill outright. Remove it regardless of score. Asking for a short explanation of the answer is fine.
 - Long enumerations of patterns to avoid, written for older models. Current models follow the one-line rule behind the list as well as the list itself. Try the rule alone as a loop mutation; keep the list only if the score drops without it.
 
 ## Step 2: Set Up Working Directory
@@ -83,7 +83,7 @@ optimizer-[skill-name]/
     └── ...
 ```
 
-The `scores/` matrices are what make failure analysis possible: "which evals fail most, on which inputs" is a column/row sum, not a re-read of every output. Fill them in as you grade.
+The `scores/` matrices are what make failure analysis possible: "which evals fail most, on which inputs" is a column/row sum, not a re-read of every output. Fill them in as you grade, and compute every score and pass rate from them with a command, not by eye.
 
 **Copy the original SKILL.md to `optimized.md`, `baseline.md`, and `previous.md`. NEVER edit the original.**
 
@@ -104,7 +104,7 @@ Use `claude -p` for each run to get isolated execution with no memory between ru
 cd optimizer-[skill-name]   # the Step 2 workspace, outside any repo
 claude -p "$(cat inputs/input1.txt)" \
   --append-system-prompt "$(cat optimized.md)" \
-  --model <same model every experiment> \
+  --model <same model every experiment> --effort <same level every experiment> \
   --safe-mode --tools "" --setting-sources project \
   --no-session-persistence \
   > outputs/exp0-run1.txt 2>&1 </dev/null
@@ -114,7 +114,7 @@ A plain `claude -p` is not isolated. It loads the user's `CLAUDE.md`, auto-memor
 
 With no tools, an instance cannot read the skill's `references/`. Append each reference file to the `--append-system-prompt` payload after the skill. Give grader calls the same flags.
 
-Pin `--model` for the whole optimization run. A model change mid-loop makes every score before it incomparable to every score after it.
+Pin `--model` and `--effort` for the whole optimization run. Use the effort level that the skill's users run, else `medium`. A change to either one mid-loop makes every score before it incomparable to every score after it.
 
 Runs are independent — launch them in parallel (background them, collect as they finish) rather than waiting on each one serially.
 
@@ -145,7 +145,7 @@ Log to `results.tsv`:
 
 ## Step 4: Run the Experiment Loop
 
-Once the user confirms, run autonomously.
+Once the user confirms, run autonomously. After each experiment, give the user one sentence with the score, the keep or revert decision, and the next change. Put it alongside the next tool call, and don't wait for a reply.
 
 ### Each Cycle
 
