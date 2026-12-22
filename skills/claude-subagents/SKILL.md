@@ -14,8 +14,9 @@ Send work to a fresh Claude context with the `Agent` tool. The session orchestra
 | Plan, review, test authoring, implementation | `general-purpose` |
 | One scoped read-only question | `Explore` |
 
-- Leave `model:` unset for strong work — planning, test authoring, implementation, debugging, adversarial review — so `CLAUDE_CODE_SUBAGENT_MODEL` picks the strong model for this machine.
-- Pin `model: "sonnet"` only where a test, lint, compile, or known-target grep verifies the output. Never name any other model.
+- Leave `model:` unset for strong work: planning, test authoring, implementation, debugging, adversarial review, and blast-radius checks. `CLAUDE_CODE_SUBAGENT_MODEL` then picks the strong model, and the session model is the fallback. An agent definition's own `model:` beats both.
+- Spend model strength on planning and verification, because their errors fan out into every subagent. An execution error stays inside one agent, and a test catches it.
+- Pin `model: "sonnet"` only where a test, lint, compile, or known-target grep verifies the output: test runs, rote refactors from an exact spec, formatting, screenshots, and exploration. Pick the cheapest model whose output such a check can verify. Never name any other model unless the user or a workflow picks one.
 - Never `subagent_type: "fork"`. A fork re-sends the whole conversation.
 
 ## Write the prompt
@@ -58,11 +59,13 @@ The implementer:
 
 ## Run and check
 
-- Launch concurrent agents in one message, and keep working while they run.
+- Launch concurrent agents in one message, and keep working while they run. Step in when an agent goes off track or lacks context.
 - Continue an agent with `SendMessage`, not a new brief.
 - The final report is not evidence. Read the diff yourself, and verify each finding against the code before acting on it.
 
 ## Escalation
+
+The session runs the full suite, lint, and typecheck itself. An implementer stops at its own tests.
 
 1. A failing check goes to a `model: "sonnet"` agent with only the failure output and the files it names.
 2. A failure that survives 2 attempts gets one fresh strong agent, `model:` unset.
